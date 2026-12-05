@@ -8,30 +8,28 @@
   background-color: var(--bg);
   color: var(--text);
 
-  /* Фон и поверхности */
-  --bg: #f8fafc;
-  --bg-2: #eff6ff;
-  --glow-1: #e0f2fe;
-  --glow-2: #f1f5f9;
-  --glow-3: #e2e8f0;
+  /* Фон и поверхности — тёплая «бумага» в духе arc.net */
+  --bg: #fffaf5;
+  --bg-2: #fdf0e8;
+  --glow-1: #ffe3d3;
   --card: #ffffff;
-  --surface-2: #f8fafc;
-  --surface-3: #f1f5f9;
+  --surface-2: #fdf7f2;
+  --surface-3: #f9efe9;
   --elevated: #ffffff;
 
   /* Инверсные элементы: логотип, номера шагов, skip-link */
-  --surface-inverse: #0f172a;
+  --surface-inverse: #241a1f;
   --on-inverse: #ffffff;
 
   /* Текст */
-  --text: #0f172a;
-  --muted: #475569;
-  --muted-2: #5b6779;
+  --text: #241a1f;
+  --muted: #6f5f66;
+  --muted-2: #837179;
 
   /* Границы */
-  --border: #e2e8f0;
-  --border-soft: #eef2f7;
-  --border-strong: #cbd5e1;
+  --border: #efe3da;
+  --border-soft: #f6ece5;
+  --border-strong: #e3d2c6;
 
   /* Акценты */
   --primary: #0ea5e9;
@@ -44,8 +42,8 @@
   --accent: #e11d48;
   --accent-2: #be123c;
   --accent-ink: #be123c;
-  --note-bg: #f0f9ff;
-  --note-border: #bae6fd;
+  --note-bg: #fff4e8;
+  --note-border: #f6d9bf;
 
   /* Точки таймлайна */
   --dot-1: #0284c7;
@@ -69,26 +67,24 @@
     color-scheme: dark;
     background-color: var(--bg);
     color: var(--text);
-    --bg: #0b1220;
-    --bg-2: #0f172a;
-    --glow-1: #11253e;
-    --glow-2: #162033;
-    --glow-3: #0d1e30;
-    --card: #111c2e;
-    --surface-2: #0f1a2b;
-    --surface-3: #1a2739;
-    --elevated: #1c2a40;
+    --bg: #17121a;
+    --bg-2: #1f1724;
+    --glow-1: #2a1d2e;
+    --card: #241b28;
+    --surface-2: #1e1622;
+    --surface-3: #2b2130;
+    --elevated: #2d2333;
 
-    --surface-inverse: #e8eef7;
-    --on-inverse: #0b1220;
+    --surface-inverse: #f7f1f4;
+    --on-inverse: #17121a;
 
-    --text: #e8eef7;
-    --muted: #a7b4c6;
-    --muted-2: #8fa0b5;
+    --text: #f7f1f4;
+    --muted: #b9aab2;
+    --muted-2: #a3939b;
 
-    --border: #22304a;
-    --border-soft: #1b2740;
-    --border-strong: #33425e;
+    --border: #3a2d3f;
+    --border-soft: #2c2231;
+    --border-strong: #4a3a50;
 
     --primary: #38bdf8;
     --link: #7dd3fc;
@@ -98,8 +94,8 @@
     --ok-bg: #0b3b2c;
     --ok-border: #1c6b4f;
     --accent-ink: #fb7185;
-    --note-bg: #0b2b45;
-    --note-border: #1e5f8a;
+    --note-bg: #2a1f2e;
+    --note-border: #513a56;
 
     --dot-1: #38bdf8;
     --dot-2: #a78bfa;
@@ -122,26 +118,24 @@
   color-scheme: dark;
   background-color: var(--bg);
   color: var(--text);
-  --bg: #0b1220;
-  --bg-2: #0f172a;
-  --glow-1: #11253e;
-  --glow-2: #162033;
-  --glow-3: #0d1e30;
-  --card: #111c2e;
-  --surface-2: #0f1a2b;
-  --surface-3: #1a2739;
-  --elevated: #1c2a40;
+  --bg: #17121a;
+  --bg-2: #1f1724;
+  --glow-1: #2a1d2e;
+  --card: #241b28;
+  --surface-2: #1e1622;
+  --surface-3: #2b2130;
+  --elevated: #2d2333;
 
-  --surface-inverse: #e8eef7;
-  --on-inverse: #0b1220;
+  --surface-inverse: #f7f1f4;
+  --on-inverse: #17121a;
 
-  --text: #e8eef7;
-  --muted: #a7b4c6;
-  --muted-2: #8fa0b5;
+  --text: #f7f1f4;
+  --muted: #b9aab2;
+  --muted-2: #a3939b;
 
-  --border: #22304a;
-  --border-soft: #1b2740;
-  --border-strong: #33425e;
+  --border: #3a2d3f;
+  --border-soft: #2c2231;
+  --border-strong: #4a3a50;
 
   --primary: #38bdf8;
   --link: #7dd3fc;
@@ -151,8 +145,8 @@
   --ok-bg: #0b3b2c;
   --ok-border: #1c6b4f;
   --accent-ink: #fb7185;
-  --note-bg: #0b2b45;
-  --note-border: #1e5f8a;
+  --note-bg: #2a1f2e;
+  --note-border: #513a56;
 
   --dot-1: #38bdf8;
   --dot-2: #a78bfa;
@@ -181,10 +175,7 @@ html {
 body {
   font-family: 'Manrope', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
   background-color: var(--bg);
-  background: radial-gradient(900px 500px at 15% -10%, var(--glow-1) 0%, transparent 60%),
-              radial-gradient(800px 500px at 90% 0%, var(--glow-2) 0%, transparent 55%),
-              radial-gradient(700px 400px at 50% 100%, var(--glow-3) 0%, transparent 50%),
-              linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
   background-attachment: fixed;
   color: var(--text);
   min-height: 100vh;
@@ -1219,3 +1210,77 @@ footer a:hover { color: var(--text); border-bottom-color: var(--text); }
 :root:not([data-theme]) .theme-toggle .icon-system { display: block; }
 :root[data-theme="light"] .theme-toggle .icon-light { display: block; }
 :root[data-theme="dark"] .theme-toggle .icon-dark { display: block; }
+
+/* ==========================================================================
+   Живой фон в духе arc.net: тёплые пастельные пятна, которые медленно
+   гуляют по экрану. Только transform/opacity (GPU), уважается
+   prefers-reduced-motion. Слой декоративный и не перехватывает клики.
+   ========================================================================== */
+.bg-blobs {
+  position: fixed;
+  inset: -25%;
+  z-index: -3;
+  pointer-events: none;
+  opacity: 0.8;
+  filter: blur(70px);
+  animation: none;
+}
+.bg-blobs .blob {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+  animation: blob-wander var(--dur) ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+}
+.bg-blobs .b1 {
+  width: 55vmax; height: 55vmax; left: 0%; top: -10%;
+  background: radial-gradient(closest-side, #ffb4a2, transparent 70%);
+  --dur: 41s;
+}
+.bg-blobs .b2 {
+  width: 48vmax; height: 48vmax; right: -6%; top: -6%;
+  background: radial-gradient(closest-side, #ffd6a5, transparent 70%);
+  --dur: 53s; --delay: -14s;
+}
+.bg-blobs .b3 {
+  width: 52vmax; height: 52vmax; left: 22%; bottom: -18%;
+  background: radial-gradient(closest-side, #cdb4ff, transparent 70%);
+  --dur: 61s; --delay: -27s;
+}
+.bg-blobs .b4 {
+  width: 40vmax; height: 40vmax; right: 8%; bottom: -4%;
+  background: radial-gradient(closest-side, #a8e6cf, transparent 70%);
+  --dur: 47s; --delay: -8s;
+}
+.bg-blobs .b5 {
+  width: 38vmax; height: 38vmax; left: 34%; top: 24%;
+  background: radial-gradient(closest-side, #9bd0ff, transparent 70%);
+  --dur: 57s; --delay: -33s;
+}
+@keyframes blob-wander {
+  0%   { transform: translate3d(-4%, -3%, 0) scale(1) rotate(0deg); }
+  50%  { transform: translate3d(4%, 3%, 0) scale(1.12) rotate(8deg); }
+  100% { transform: translate3d(-2%, 5%, 0) scale(1.04) rotate(-6deg); }
+}
+
+/* В тёмной теме пятна светятся, а не затеняют. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .bg-blobs {
+    opacity: 0.5;
+    mix-blend-mode: screen;
+  }
+}
+:root[data-theme="dark"] .bg-blobs {
+  opacity: 0.5;
+  mix-blend-mode: screen;
+}
+
+/* На телефонах blur по пяти большим пятнам дорог: один слой прячем. */
+@media (max-width: 600px) {
+  .bg-blobs { filter: blur(48px); opacity: 0.65; }
+  .bg-blobs .b5 { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-blobs .blob { animation: none; }
+}
