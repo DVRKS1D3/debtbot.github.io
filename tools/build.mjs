@@ -45,6 +45,7 @@ const ALLOWED_HOSTS = new Set([
   "fonts.gstatic.com",
   "yoomoney.ru",
   "docs.google.com",
+  "forms.gle",
   "schema.org",
   "www.w3.org",
 ]);
