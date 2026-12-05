@@ -32,34 +32,34 @@
   --border-strong: #e3d2c6;
 
   /* Акценты */
-  --primary: #0ea5e9;
-  --link: #0369a1;
-  --solid: #0369a1;
+  --primary: #c2556b;
+  --link: #a63d52;
+  --solid: #a63d52;
   --on-solid: #ffffff;
-  --ok: #047857;
-  --ok-bg: #ecfdf5;
-  --ok-border: #a7f3d0;
-  --accent: #e11d48;
-  --accent-2: #be123c;
-  --accent-ink: #be123c;
+  --ok: #5b7f5e;
+  --ok-bg: #eef5ec;
+  --ok-border: #cfe0c9;
+  --accent: #d1495b;
+  --accent-2: #a63d52;
+  --accent-ink: #b02a45;
   --note-bg: #fff4e8;
   --note-border: #f6d9bf;
 
   /* Точки таймлайна */
-  --dot-1: #0284c7;
-  --dot-2: #7c3aed;
-  --dot-3: #94a3b8;
-  --ring-1: #e0f2fe;
-  --ring-2: #ede9fe;
-  --ring-3: #f1f5f9;
-  --target-ring: #e0f2fe;
+  --dot-1: #c2556b;
+  --dot-2: #8b5cf6;
+  --dot-3: #b9aab2;
+  --ring-1: #fbe3e7;
+  --ring-2: #f1eafd;
+  --ring-3: #f6ecef;
+  --target-ring: #fbe3e7;
 
   /* Тени */
   --shadow: 0 20px 50px -12px rgba(15, 23, 42, 0.08), 0 8px 20px -8px rgba(15, 23, 42, 0.06);
   --shadow-hover: 0 24px 60px -12px rgba(15, 23, 42, 0.12), 0 12px 24px -8px rgba(15, 23, 42, 0.08);
   --shadow-soft: 0 8px 20px -14px rgba(15, 23, 42, 0.1);
   --logomark-shadow: 0 8px 16px -8px rgba(15, 23, 42, 0.3);
-  --focus: #0369a1;
+  --focus: #a63d52;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -86,30 +86,30 @@
     --border-soft: #2c2231;
     --border-strong: #4a3a50;
 
-    --primary: #38bdf8;
-    --link: #7dd3fc;
-    --solid: #7dd3fc;
-    --on-solid: #082f49;
-    --ok: #6ee7b7;
-    --ok-bg: #0b3b2c;
-    --ok-border: #1c6b4f;
-    --accent-ink: #fb7185;
+    --primary: #f0a3b0;
+    --link: #f2b8c3;
+    --solid: #e8a0ad;
+    --on-solid: #2a1018;
+    --ok: #a5d0a8;
+    --ok-bg: #1e3324;
+    --ok-border: #35603f;
+    --accent-ink: #f2a1b0;
     --note-bg: #2a1f2e;
     --note-border: #513a56;
 
-    --dot-1: #38bdf8;
+    --dot-1: #f0a3b0;
     --dot-2: #a78bfa;
-    --dot-3: #64748b;
-    --ring-1: rgba(56, 189, 248, 0.22);
+    --dot-3: #a3939b;
+    --ring-1: rgba(240, 163, 176, 0.22);
     --ring-2: rgba(167, 139, 250, 0.22);
-    --ring-3: rgba(148, 163, 184, 0.18);
-    --target-ring: rgba(56, 189, 248, 0.28);
+    --ring-3: rgba(163, 147, 155, 0.18);
+    --target-ring: rgba(240, 163, 176, 0.28);
 
     --shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.5), 0 8px 20px -8px rgba(0, 0, 0, 0.35);
     --shadow-hover: 0 24px 60px -12px rgba(0, 0, 0, 0.6), 0 12px 24px -8px rgba(0, 0, 0, 0.4);
     --shadow-soft: 0 8px 20px -14px rgba(0, 0, 0, 0.5);
     --logomark-shadow: 0 8px 16px -8px rgba(0, 0, 0, 0.6);
-    --focus: #7dd3fc;
+    --focus: #f2b8c3;
   }
 }
 
@@ -137,30 +137,30 @@
   --border-soft: #2c2231;
   --border-strong: #4a3a50;
 
-  --primary: #38bdf8;
-  --link: #7dd3fc;
-  --solid: #7dd3fc;
-  --on-solid: #082f49;
-  --ok: #6ee7b7;
-  --ok-bg: #0b3b2c;
-  --ok-border: #1c6b4f;
-  --accent-ink: #fb7185;
+  --primary: #f0a3b0;
+  --link: #f2b8c3;
+  --solid: #e8a0ad;
+  --on-solid: #2a1018;
+  --ok: #a5d0a8;
+  --ok-bg: #1e3324;
+  --ok-border: #35603f;
+  --accent-ink: #f2a1b0;
   --note-bg: #2a1f2e;
   --note-border: #513a56;
 
-  --dot-1: #38bdf8;
+  --dot-1: #f0a3b0;
   --dot-2: #a78bfa;
-  --dot-3: #64748b;
-  --ring-1: rgba(56, 189, 248, 0.22);
+  --dot-3: #a3939b;
+  --ring-1: rgba(240, 163, 176, 0.22);
   --ring-2: rgba(167, 139, 250, 0.22);
-  --ring-3: rgba(148, 163, 184, 0.18);
-  --target-ring: rgba(56, 189, 248, 0.28);
+  --ring-3: rgba(163, 147, 155, 0.18);
+  --target-ring: rgba(240, 163, 176, 0.28);
 
   --shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.5), 0 8px 20px -8px rgba(0, 0, 0, 0.35);
   --shadow-hover: 0 24px 60px -12px rgba(0, 0, 0, 0.6), 0 12px 24px -8px rgba(0, 0, 0, 0.4);
   --shadow-soft: 0 8px 20px -14px rgba(0, 0, 0, 0.5);
   --logomark-shadow: 0 8px 16px -8px rgba(0, 0, 0, 0.6);
-  --focus: #7dd3fc;
+  --focus: #f2b8c3;
   color-scheme: dark;
 }
 
@@ -1221,9 +1221,30 @@ footer a:hover { color: var(--text); border-bottom-color: var(--text); }
   inset: -25%;
   z-index: -3;
   pointer-events: none;
-  opacity: 0.8;
+  opacity: 0.85;
   filter: blur(70px);
   animation: none;
+}
+/* Медленно вращающийся цветной «спектр» поверх пятен — добавляет жизни,
+   но остаётся почти незаметным. */
+.bg-blobs::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -38%;
+  width: 92vmax;
+  height: 92vmax;
+  margin-left: -46vmax;
+  border-radius: 50%;
+  opacity: 0.16;
+  background: conic-gradient(from 30deg,
+    #ff9a8b, #ffd6a5, #ffe066, #a8e6cf, #9bd0ff, #cdb4ff, #ff9a8b);
+  animation: blob-prism 110s linear infinite;
+  will-change: transform;
+}
+@keyframes blob-prism {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
 }
 .bg-blobs .blob {
   position: absolute;
@@ -1235,43 +1256,43 @@ footer a:hover { color: var(--text); border-bottom-color: var(--text); }
 .bg-blobs .b1 {
   width: 55vmax; height: 55vmax; left: 0%; top: -10%;
   background: radial-gradient(closest-side, #ffb4a2, transparent 70%);
-  --dur: 41s;
+  --dur: 24s;
 }
 .bg-blobs .b2 {
   width: 48vmax; height: 48vmax; right: -6%; top: -6%;
   background: radial-gradient(closest-side, #ffd6a5, transparent 70%);
-  --dur: 53s; --delay: -14s;
+  --dur: 31s; --delay: -9s;
 }
 .bg-blobs .b3 {
   width: 52vmax; height: 52vmax; left: 22%; bottom: -18%;
   background: radial-gradient(closest-side, #cdb4ff, transparent 70%);
-  --dur: 61s; --delay: -27s;
+  --dur: 36s; --delay: -17s;
 }
 .bg-blobs .b4 {
   width: 40vmax; height: 40vmax; right: 8%; bottom: -4%;
   background: radial-gradient(closest-side, #a8e6cf, transparent 70%);
-  --dur: 47s; --delay: -8s;
+  --dur: 28s; --delay: -5s;
 }
 .bg-blobs .b5 {
   width: 38vmax; height: 38vmax; left: 34%; top: 24%;
   background: radial-gradient(closest-side, #9bd0ff, transparent 70%);
-  --dur: 57s; --delay: -33s;
+  --dur: 33s; --delay: -21s;
 }
 @keyframes blob-wander {
-  0%   { transform: translate3d(-4%, -3%, 0) scale(1) rotate(0deg); }
-  50%  { transform: translate3d(4%, 3%, 0) scale(1.12) rotate(8deg); }
-  100% { transform: translate3d(-2%, 5%, 0) scale(1.04) rotate(-6deg); }
+  0%   { transform: translate3d(-9%, -7%, 0) scale(1) rotate(0deg); }
+  50%  { transform: translate3d(9%, 7%, 0) scale(1.20) rotate(12deg); }
+  100% { transform: translate3d(-5%, 11%, 0) scale(1.08) rotate(-9deg); }
 }
 
 /* В тёмной теме пятна светятся, а не затеняют. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .bg-blobs {
-    opacity: 0.5;
+    opacity: 0.72;
     mix-blend-mode: screen;
   }
 }
 :root[data-theme="dark"] .bg-blobs {
-  opacity: 0.5;
+  opacity: 0.72;
   mix-blend-mode: screen;
 }
 
