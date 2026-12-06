@@ -19,16 +19,20 @@ CSS_FILE = ROOT / "assets" / "site.css"
 
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link",
         "meta", "param", "source", "track", "wbr"}
-# Внутри этих тегов не может быть блочных элементов
-PHRASING = {"span", "strong", "small", "b", "i", "em", "a", "time", "code", "u"}
+# Внутри этих тегов не может быть блочных элементов. <a> сюда не входит:
+# по HTML5 ссылка прозрачна и может оборачивать блоки (карточки релизов).
+PHRASING = {"span", "strong", "small", "b", "i", "em", "time", "code", "u"}
 BLOCK = {"p", "div", "ul", "ol", "li", "section", "article", "header", "footer",
          "nav", "main", "h1", "h2", "h3", "h4", "h5", "h6", "details", "table", "form"}
 # Классы, которые появляются только во время работы скриптов
-JS_ONLY_CLASSES = {"js"}
+JS_ONLY_CLASSES = {"js", "magnetic", "tilt", "tilt-card"}
 
 problems: list[str] = []
 warnings: list[str] = []
 used_classes: set[str] = set()
+inline_css_classes: set[str] = set()
+pages_using_site_css = False
+standalone_page = False
 
 
 class Markup(HTMLParser):
@@ -85,6 +89,7 @@ class Markup(HTMLParser):
 
 
 def check_page(name: str) -> str:
+    global pages_using_site_css, standalone_page
     html = (ROOT / name).read_text(encoding="utf-8")
     parser = Markup()
     parser.page = name
@@ -103,8 +108,16 @@ def check_page(name: str) -> str:
             continue
         if not (ROOT / value.lstrip("/")).exists():
             problems.append(f"{name}, строка {line}: не найден файл {value}")
-    if "<style>" in html:
-        problems.append(f"{name}: остался инлайн <style>")
+    if 'href="assets/site.css"' in html:
+        pages_using_site_css = True
+        if "<style>" in html:
+            problems.append(f"{name}: остался инлайн <style> рядом с assets/site.css")
+    else:
+        # Автономная страница: стили лежат прямо в файле. Классы из них тоже
+        # считаются использованными, иначе check_css ругался бы на каждый класс.
+        standalone_page = True
+        for block in re.findall(r"<style[^>]*>(.*?)</style>", html, re.S):
+            inline_css_classes.update(re.findall(r"\.([a-zA-Z][\w-]*)", block))
 
     print(f"{name}: h1={parser.tags['h1']} h2={parser.tags['h2']} h3={parser.tags['h3']} "
           f"ссылок={len(parser.refs)} id={len(parser.ids)}")
@@ -126,10 +139,11 @@ def check_css() -> None:
         warnings.append(f"site.css: {var} определена, но не используется")
 
     css_classes = set(re.findall(r"\.([a-zA-Z][\w-]*)", css))
-    for name in sorted(used_classes - css_classes):
-        problems.append(f"в HTML есть класс .{name}, но правил для него нет в site.css")
-    for name in sorted(css_classes - used_classes - JS_ONLY_CLASSES):
-        warnings.append(f"site.css: класс .{name} не используется в разметке")
+    for name in sorted(used_classes - css_classes - inline_css_classes - JS_ONLY_CLASSES):
+        problems.append(f"в HTML есть класс .{name}, но правил для него нет ни в site.css, ни в инлайн-стилях")
+    if pages_using_site_css and not standalone_page:
+        for name in sorted(css_classes - used_classes - JS_ONLY_CLASSES):
+            warnings.append(f"site.css: класс .{name} не используется в разметке")
 
     # Токены тёмной темы заданы дважды: для системной настройки и для явного
     # выбора. Списки должны совпадать, иначе темы разъедутся.

@@ -9,7 +9,9 @@
  *
  * Что генерируется:
  *   index.html    — блоки между маркерами <!-- build:имя:start --> ... :end -->
- *                   (releases, count, updated, latest, index, faq, jsonld)
+ *                   (releases, count, updated, latest, index, faq, jsonld),
+ *                   только если в странице есть эти маркеры. Автономная
+ *                   (standalone) главная не трогается.
  *   feed.xml      — RSS-лента обновлений
  *   sitemap.xml   — карта сайта
  *   robots.txt    — правила обхода
@@ -427,18 +429,30 @@ function build() {
   const L = "index.html";
   let html = readFileSync(F.page, "utf8").replaceAll("\r\n", "\n");
 
-  html = fill(html, "latest", renderLatest(releases[0]), "        ", L);
-  html = fill(html, "index", renderVersionIndex(releases), "          ", L);
-  html = replaceBetween(html, "count", count, L);
-  html = fill(html, "releases", renderReleases(releases), "        ", L);
-  html = fill(html, "faq", renderFaq(questions), "        ", L);
-  html = fill(html, "jsonld", renderJsonLd(site, questions), "  ", L);
-  html = replaceBetween(
-    html,
-    "updated",
-    `<time id="last-updated" datetime="${latestDate}">${formatDate(latestDate)}</time>`,
-    L,
+  // Автономная главная (standalone) не собирается из releases.json: маркеров
+  // build:* в ней нет. Такой файл правится как обычный HTML, а сборка лишь
+  // проверяет в нём ссылки и продолжает генерировать feed/sitemap/robots.
+  const PAGE_MARKERS = ["latest", "index", "count", "releases", "faq", "jsonld", "updated"];
+  const hasPageMarkers = PAGE_MARKERS.every((name) =>
+    new RegExp(`<!-- build:${name}:start -->`).test(html),
   );
+
+  if (hasPageMarkers) {
+    html = fill(html, "latest", renderLatest(releases[0]), "        ", L);
+    html = fill(html, "index", renderVersionIndex(releases), "          ", L);
+    html = replaceBetween(html, "count", count, L);
+    html = fill(html, "releases", renderReleases(releases), "        ", L);
+    html = fill(html, "faq", renderFaq(questions), "        ", L);
+    html = fill(html, "jsonld", renderJsonLd(site, questions), "  ", L);
+    html = replaceBetween(
+      html,
+      "updated",
+      `<time id="last-updated" datetime="${latestDate}">${formatDate(latestDate)}</time>`,
+      L,
+    );
+  } else {
+    console.log(`${L}: автономная страница — блоки из releases.json не подставляются`);
+  }
   checkUrls(html, site, L);
 
   // --- privacy.html ---
@@ -450,7 +464,7 @@ function build() {
   checkUrls(termsRaw, site, "terms.html");
 
   const outputs = [
-    { file: F.page, label: L, content: html },
+    ...(hasPageMarkers ? [{ file: F.page, label: L, content: html }] : []),
     { file: F.feed, label: "feed.xml", content: buildFeed(site, releases) },
     { file: F.sitemap, label: "sitemap.xml", content: buildSitemap(site, latestDate) },
     { file: F.robots, label: "robots.txt", content: buildRobots(site) },
