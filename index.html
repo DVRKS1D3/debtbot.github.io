@@ -1657,10 +1657,11 @@
       <div class="section-head reveal">
         <p class="kicker">Что нового</p>
         <h2>Бот обновляется <span class="soft">часто</span></h2>
-        <p class="section-sub">16 релизов с 2025 года. Обновления выходят часто, но без фиксированного графика. Свежие — ниже, полная история открывается прямо здесь, а подписаться можно по <a href="https://dvrks1d3.github.io/debtbot.github.io/feed.xml" target="_blank" rel="noopener noreferrer">RSS</a>.</p>
+        <p class="section-sub"><!-- build:count-releases:start -->16 релизов<!-- build:count-releases:end --> с 2025 года. Обновления выходят часто, но без фиксированного графика. Свежие — ниже, полная история открывается прямо здесь, а подписаться можно по <a href="https://dvrks1d3.github.io/debtbot.github.io/feed.xml" target="_blank" rel="noopener noreferrer">RSS</a>.</p>
       </div>
 
       <div class="releases">
+<!-- build:cards:start -->
         <a class="release is-latest reveal" style="--d:.02s" href="#v0-9-3" data-release="v0-9-3">
           <div class="release-top"><span class="ver">v0.9.3</span><time datetime="2026-12-05">05.12.2026</time><span class="tag-latest">последняя</span><span class="go" aria-hidden="true">→</span></div>
           <h3>Надёжные даты, архив удалённых</h3>
@@ -1676,8 +1677,9 @@
           <h3>Направления и дедлайны</h3>
           <p>«Мне должны» и «Я должен», сроки возврата и нативные кнопки Telegram.</p>
         </a>
+<!-- build:cards:end -->
       </div>
-      <a class="releases-more" href="#changelog" data-open-clog>Все 16 обновлений <span aria-hidden="true">→</span></a>
+      <a class="releases-more" href="#changelog" data-open-clog>Все <!-- build:count-updates:start -->16 обновлений<!-- build:count-updates:end --> <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
@@ -1734,12 +1736,12 @@
       <div>
         <p class="kicker">История обновлений</p>
         <h2 id="clogTitle">Все релизы @debts_newbot</h2>
-        <p class="clog-sub">16 версий с 2025 года · <a href="https://dvrks1d3.github.io/debtbot.github.io/feed.xml" target="_blank" rel="noopener noreferrer">RSS</a></p>
+        <p class="clog-sub"><!-- build:count-versions:start -->16 версий<!-- build:count-versions:end --> с 2025 года · <a href="https://dvrks1d3.github.io/debtbot.github.io/feed.xml" target="_blank" rel="noopener noreferrer">RSS</a></p>
       </div>
       <button class="clog-close" type="button" data-clog-close aria-label="Закрыть историю обновлений">✕</button>
     </div>
     <div class="clog-body" id="clogBody">
-<!--CLOG_START-->
+<!-- build:releases:start -->
         <article id="v0-9-3" class="clog-item is-latest" data-id="v0-9-3">
           <div class="clog-top">
             <span class="ver">v0.9.3</span>
@@ -2074,7 +2076,7 @@
             </ul>
           </div>
         </article>
-<!--CLOG_END-->
+<!-- build:releases:end -->
     </div>
   </div>
 </dialog>

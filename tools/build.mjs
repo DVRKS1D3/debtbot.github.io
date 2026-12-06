@@ -4,14 +4,13 @@
  *
  * Источники данных:
  *   releases.json — релизы бота
- *   faq.json      — вопросы и ответы
  *   site.json     — базовый адрес сайта
  *
  * Что генерируется:
  *   index.html    — блоки между маркерами <!-- build:имя:start --> ... :end -->
- *                   (releases, count, updated, latest, index, faq, jsonld),
- *                   только если в странице есть эти маркеры. Автономная
- *                   (standalone) главная не трогается.
+ *                   (cards, count-releases, count-versions, count-updates,
+ *                   releases), только если в странице есть эти маркеры.
+ *                   Без маркеров страница не трогается.
  *   feed.xml      — RSS-лента обновлений
  *   sitemap.xml   — карта сайта
  *   robots.txt    — правила обхода
@@ -28,7 +27,6 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const F = {
   site: resolve(ROOT, "site.json"),
   releases: resolve(ROOT, "releases.json"),
-  faq: resolve(ROOT, "faq.json"),
   page: resolve(ROOT, "index.html"),
   privacy: resolve(ROOT, "privacy.html"),
   terms: resolve(ROOT, "terms.html"),
@@ -110,15 +108,6 @@ function compareVersions(a, b) {
   return vb.suffix.localeCompare(va.suffix);
 }
 
-function pluralReleases(n) {
-  const mod100 = n % 100;
-  const mod10 = n % 10;
-  if (mod100 >= 11 && mod100 <= 14) return "обновлений";
-  if (mod10 === 1) return "обновление";
-  if (mod10 >= 2 && mod10 <= 4) return "обновления";
-  return "обновлений";
-}
-
 const anchorId = (version) => `v${version.replaceAll(".", "-")}`;
 const orderedGroups = (groups) =>
   [...groups].sort((a, b) => KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind));
@@ -128,154 +117,98 @@ const applyEol = (text, eol) => (eol === "\n" ? text : text.replace(/\n/g, eol))
 
 // ------------------------------------------------------------ генераторы ---
 
+/** 16 -> many, 21 -> one, 22 -> few: подставляет слово в нужной форме */
+function plural(n, one, few, many) {
+  const mod100 = n % 100;
+  const mod10 = n % 10;
+  if (mod100 >= 11 && mod100 <= 14) return many;
+  if (mod10 === 1) return one;
+  if (mod10 >= 2 && mod10 <= 4) return few;
+  return many;
+}
+
+const CARD_COUNT = 3;
+
+function renderItems(items) {
+  return items
+    .map((item) => {
+      const colonIdx = item.indexOf(": ");
+      if (colonIdx > 0 && colonIdx < 50) {
+        const prefix = item.slice(0, colonIdx);
+        const rest = item.slice(colonIdx + 2);
+        return `              <li><b>${escapeHtml(prefix)}:</b> ${escapeHtml(rest)}</li>`;
+      }
+      return `              <li>${escapeHtml(item)}</li>`;
+    })
+    .join("\n");
+}
+
 function renderGroups(groups) {
   return orderedGroups(groups)
     .map((group) => {
       const title = KIND_TITLES[group.kind];
       if (!title) throw new Error(`Неизвестный тип изменений: ${group.kind}`);
-      const items = group.items
-        .map((item) => {
-          const colonIdx = item.indexOf(": ");
-          if (colonIdx > 0 && colonIdx < 50) {
-            const prefix = item.slice(0, colonIdx);
-            const rest = item.slice(colonIdx + 2);
-            return `                  <li><b>${escapeHtml(prefix)}:</b> ${escapeHtml(rest)}</li>`;
-          }
-          return `                  <li>${escapeHtml(item)}</li>`;
-        })
-        .join("\n");
       return [
-        `              <div class="release-group release-group-${group.kind}">`,
-        `                <h4 class="group-title">${title}</h4>`,
-        `                <ul class="release-list">`,
-        items,
-        `                </ul>`,
-        `              </div>`,
+        `          <div class="clog-group is-${group.kind}">`,
+        `            <h4 class="clog-group-title">${title}</h4>`,
+        `            <ul class="clog-list">`,
+        renderItems(group.items),
+        `            </ul>`,
+        `          </div>`,
       ].join("\n");
     })
     .join("\n");
 }
 
-function renderRelease(release, isLatest) {
+/** Карточка в разделе «Что нового»: короткий заголовок и одна строка сути */
+function renderCard(release, index) {
   const id = anchorId(release.version);
-  const verClass = isLatest ? "ver latest" : "ver";
-  const tagRow = isLatest ? `\n              <span class="tag">Последнее</span>` : "";
+  const latest = index === 0;
+  const cls = latest ? "release is-latest reveal" : "release reveal";
+  const delay = `${(0.02 + index * 0.06).toFixed(2).replace(/^0/, "")}s`;
+  const tag = latest ? `<span class="tag-latest">последняя</span>` : "";
+  const text = release.cardText
+    ? `\n          <p>${escapeHtml(release.cardText)}</p>`
+    : "";
+  const title = release.cardTitle || release.title;
 
   return [
-    `        <li class="timeline-item" id="${id}">`,
-    `          <div class="timeline-dot" aria-hidden="true"></div>`,
-    `          <article class="timeline-card">`,
-    `            <div class="timeline-top">`,
-    `              <h3 class="release-heading">`,
-    `                <a class="${verClass}" href="#${id}" title="Ссылка на это обновление">v${escapeHtml(release.version)}</a>`,
-    `              </h3>`,
-    `              <time class="date" datetime="${release.date}">${formatDate(release.date)}</time>${tagRow}`,
-    `            </div>`,
-    `            <p class="release-title">${escapeHtml(release.title)}</p>`,
-    `            <div class="release-groups">`,
-    renderGroups(release.groups),
-    `            </div>`,
-    `          </article>`,
-    `        </li>`,
-  ].join("\n");
-}
-
-const INITIAL_RELEASES_SHOWN = 2;
-
-function renderReleases(releases) {
-  const recent = releases.slice(0, INITIAL_RELEASES_SHOWN);
-  const older = releases.slice(INITIAL_RELEASES_SHOWN);
-
-  const recentHtml = recent.map((r, i) => renderRelease(r, i === 0)).join("\n");
-  if (older.length === 0) return recentHtml;
-
-  const olderHtml = older.map((r) => renderRelease(r, false)).join("\n");
-  const badgeText = `ещё ${older.length} ${pluralReleases(older.length)}`;
-
-  return [
-    recentHtml,
-    `        <li class="timeline-archive">`,
-    `          <details class="timeline-details">`,
-    `            <summary class="timeline-summary">`,
-    `              <span class="timeline-summary-icon" aria-hidden="true">▾</span>`,
-    `              <span class="timeline-summary-text">Показать историю всех версий</span>`,
-    `              <span class="timeline-summary-badge">${badgeText}</span>`,
-    `            </summary>`,
-    `            <ol class="timeline-older" aria-label="Предыдущие версии">`,
-    olderHtml,
-    `            </ol>`,
-    `          </details>`,
-    `        </li>`,
-  ].join("\n");
-}
-
-function renderLatest(release) {
-  const id = anchorId(release.version);
-  return [
-    `        <a class="latest" href="#${id}">`,
-    `          <span class="latest-label">Последнее обновление</span>`,
-    `          <span class="latest-title"><b>v${escapeHtml(release.version)}</b> — ${escapeHtml(release.title)}</span>`,
-    `          <time class="latest-date" datetime="${release.date}">${formatDate(release.date)}</time>`,
+    `        <a class="${cls}" style="--d:${delay}" href="#${id}" data-release="${id}">`,
+    `          <div class="release-top"><span class="ver">v${escapeHtml(release.version)}</span><time datetime="${release.date}">${formatDate(release.date)}</time>${tag}<span class="go" aria-hidden="true">→</span></div>`,
+    `          <h3>${escapeHtml(title)}</h3>${text}`,
     `        </a>`,
   ].join("\n");
 }
 
-function renderVersionIndex(releases) {
-  const chips = releases
-    .map((r) => `            <a class="chip" href="#${anchorId(r.version)}">v${escapeHtml(r.version)}</a>`)
-    .join("\n");
-  return [
-    `          <nav class="version-index" aria-label="Перейти к версии">`,
-    chips,
-    `          </nav>`,
-  ].join("\n");
-}
-
-function renderFaq(questions) {
-  return questions
-    .map((item) =>
-      [
-        `        <details class="faq-item">`,
-        `          <summary>${escapeHtml(item.q)}</summary>`,
-        `          <p>${escapeHtml(item.a)}</p>`,
-        `        </details>`,
-      ].join("\n"),
-    )
+function renderCards(releases) {
+  return releases
+    .slice(0, CARD_COUNT)
+    .map((release, index) => renderCard(release, index))
     .join("\n");
 }
 
-function renderJsonLd(site, questions) {
-  const graph = [
-    {
-      "@type": "SoftwareApplication",
-      name: "@debts_newbot",
-      applicationCategory: "FinanceApplication",
-      operatingSystem: "Telegram",
-      inLanguage: "ru",
-      url: site.baseUrl,
-      description:
-        "Telegram-бот для учёта долгов: частичное погашение, сроки возврата, напоминания и статистика.",
-      sameAs: ["https://t.me/debts_newbot"],
-      offers: { "@type": "Offer", price: "0", priceCurrency: "RUB" },
-    },
-    {
-      "@type": "FAQPage",
-      mainEntity: questions.map((item) => ({
-        "@type": "Question",
-        name: item.q,
-        acceptedAnswer: { "@type": "Answer", text: item.a },
-      })),
-    },
-  ];
-
-  const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 2)
-    .replaceAll("</", "<\\/");
+/** Один релиз внутри диалога истории обновлений */
+function renderChangelogItem(release, isLatest) {
+  const id = anchorId(release.version);
+  const latestChip = isLatest ? `\n            <span class="clog-latest">последняя</span>` : "";
+  const top = [
+    `          <div class="clog-top">`,
+    `            <span class="ver">v${escapeHtml(release.version)}</span>${latestChip}`,
+    `            <time datetime="${release.date}">${formatDate(release.date)}</time>`,
+    `          </div>`,
+  ].join("\n");
 
   return [
-    `  <script type="application/ld+json">`,
-    ...json.split("\n").map((line) => `  ${line}`),
-    `  </script>`,
+    `        <article id="${id}" class="clog-item${isLatest ? " is-latest" : ""}" data-id="${id}">`,
+    top,
+    `          <h3>${escapeHtml(release.title)}</h3>`,
+    renderGroups(release.groups),
+    `        </article>`,
   ].join("\n");
+}
+
+function renderChangelog(releases) {
+  return releases.map((release, index) => renderChangelogItem(release, index === 0)).join("\n");
 }
 
 function buildFeed(site, releases) {
@@ -417,11 +350,12 @@ function build() {
   });
   if (releases.length === 0) throw new Error("releases.json не содержит ни одного релиза");
 
-  const questions = readJson(F.faq).questions;
-  if (questions.length === 0) throw new Error("faq.json не содержит ни одного вопроса");
-
   const latestDate = releases.reduce((acc, r) => (r.date > acc ? r.date : acc), releases[0].date);
-  const count = `${releases.length} ${pluralReleases(releases.length)}`;
+  const count = {
+    releases: `${releases.length} ${plural(releases.length, "релиз", "релиза", "релизов")}`,
+    versions: `${releases.length} ${plural(releases.length, "версия", "версии", "версий")}`,
+    updates: `${releases.length} ${plural(releases.length, "обновление", "обновления", "обновлений")}`,
+  };
 
   // --- index.html ---
   // Работаем с LF, а переводы строк файла восстанавливаются в конце — иначе на
@@ -429,29 +363,23 @@ function build() {
   const L = "index.html";
   let html = readFileSync(F.page, "utf8").replaceAll("\r\n", "\n");
 
-  // Автономная главная (standalone) не собирается из releases.json: маркеров
-  // build:* в ней нет. Такой файл правится как обычный HTML, а сборка лишь
-  // проверяет в нём ссылки и продолжает генерировать feed/sitemap/robots.
-  const PAGE_MARKERS = ["latest", "index", "count", "releases", "faq", "jsonld", "updated"];
+  // Главная — автономный HTML: стили и скрипты лежат внутри файла. Из
+  // releases.json собираются карточки «Что нового», счётчики и история
+  // обновлений — всё между маркерами build:*. Если маркеров нет, страница
+  // остаётся как есть, но её ссылки всё равно проверяются.
+  const PAGE_MARKERS = ["cards", "count-releases", "count-versions", "count-updates", "releases"];
   const hasPageMarkers = PAGE_MARKERS.every((name) =>
     new RegExp(`<!-- build:${name}:start -->`).test(html),
   );
 
   if (hasPageMarkers) {
-    html = fill(html, "latest", renderLatest(releases[0]), "        ", L);
-    html = fill(html, "index", renderVersionIndex(releases), "          ", L);
-    html = replaceBetween(html, "count", count, L);
-    html = fill(html, "releases", renderReleases(releases), "        ", L);
-    html = fill(html, "faq", renderFaq(questions), "        ", L);
-    html = fill(html, "jsonld", renderJsonLd(site, questions), "  ", L);
-    html = replaceBetween(
-      html,
-      "updated",
-      `<time id="last-updated" datetime="${latestDate}">${formatDate(latestDate)}</time>`,
-      L,
-    );
+    html = fill(html, "cards", renderCards(releases), "", L);
+    html = replaceBetween(html, "count-releases", count.releases, L);
+    html = replaceBetween(html, "count-versions", count.versions, L);
+    html = replaceBetween(html, "count-updates", count.updates, L);
+    html = fill(html, "releases", renderChangelog(releases), "", L);
   } else {
-    console.log(`${L}: автономная страница — блоки из releases.json не подставляются`);
+    console.log(`${L}: маркеров build:* нет — блоки из releases.json не подставляются`);
   }
   checkUrls(html, site, L);
 
@@ -480,7 +408,7 @@ function build() {
     }
   }
 
-  const summary = `${releases.length} релизов (${count}), актуальный — v${releases[0].version} от ${formatDate(latestDate)}`;
+  const summary = `${count.releases} (${count.updates}), актуальный — v${releases[0].version} от ${formatDate(latestDate)}`;
 
   if (stale.length === 0) {
     console.log(`Всё собрано: ${summary}`);
