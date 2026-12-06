@@ -9,8 +9,8 @@
  * Что генерируется:
  *   index.html    — блоки между маркерами <!-- build:имя:start --> ... :end -->
  *                   (cards, count-releases, count-versions, count-updates,
- *                   releases), только если в странице есть эти маркеры.
- *                   Без маркеров страница не трогается.
+ *                   releases, updated), только если в странице есть эти
+ *                   маркеры. Без маркеров страница не трогается.
  *   feed.xml      — RSS-лента обновлений
  *   sitemap.xml   — карта сайта
  *   robots.txt    — правила обхода
@@ -344,13 +344,16 @@ function build() {
     throw new Error("site.json: baseUrl должен заканчиваться на «/»");
   }
 
-  const releases = [...readJson(F.releases).releases].sort((a, b) => {
+  const data = readJson(F.releases);
+  const releases = [...data.releases].sort((a, b) => {
     if (a.date !== b.date) return a.date < b.date ? 1 : -1;
     return compareVersions(a.version, b.version);
   });
   if (releases.length === 0) throw new Error("releases.json не содержит ни одного релиза");
 
   const latestDate = releases.reduce((acc, r) => (r.date > acc ? r.date : acc), releases[0].date);
+  // Дата изменения сайта для футера: поле updated, иначе дата последнего релиза
+  const updatedAt = data.updated || latestDate;
   const count = {
     releases: `${releases.length} ${plural(releases.length, "релиз", "релиза", "релизов")}`,
     versions: `${releases.length} ${plural(releases.length, "версия", "версии", "версий")}`,
@@ -367,7 +370,7 @@ function build() {
   // releases.json собираются карточки «Что нового», счётчики и история
   // обновлений — всё между маркерами build:*. Если маркеров нет, страница
   // остаётся как есть, но её ссылки всё равно проверяются.
-  const PAGE_MARKERS = ["cards", "count-releases", "count-versions", "count-updates", "releases"];
+  const PAGE_MARKERS = ["cards", "count-releases", "count-versions", "count-updates", "releases", "updated"];
   const hasPageMarkers = PAGE_MARKERS.every((name) =>
     new RegExp(`<!-- build:${name}:start -->`).test(html),
   );
@@ -378,6 +381,12 @@ function build() {
     html = replaceBetween(html, "count-versions", count.versions, L);
     html = replaceBetween(html, "count-updates", count.updates, L);
     html = fill(html, "releases", renderChangelog(releases), "", L);
+    html = replaceBetween(
+      html,
+      "updated",
+      `<time id="last-updated" datetime="${updatedAt}">${formatDate(updatedAt)}</time>`,
+      L,
+    );
   } else {
     console.log(`${L}: маркеров build:* нет — блоки из releases.json не подставляются`);
   }
